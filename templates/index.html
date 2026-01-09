@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}All Tasks{% endblock %}
+{% block content %}
+<h2 class="mb-3">All Tasks</h2>
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Priority</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for task in tasks %}
+        <tr>
+            <td>{{ task.id }}</td>
+            <td>{{ task.title|upper }}</td>
+            <td>
+                {% if task.status == 'Completed' %}
+                    <span class="badge bg-success">{{ task.status }}</span>
+                {% elif task.status == 'In Progress' %}
+                    <span class="badge bg-warning text-dark">{{ task.status }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ task.status }}</span>
+                {% endif %}
+            </td>
+            <td>{{ task.priority }}</td>
+            <td><a href="{{ url_for('task_detail', id=task.id) }}" class="btn btn-sm btn-info">View</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="/add" class="btn btn-primary">Add New Task</a>
+{% endblock %}
